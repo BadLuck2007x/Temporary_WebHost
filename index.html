@@ -1,214 +1,253 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>শুভ নববর্ষ ১৪৩৩ - Shuvo Noboborsho</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <title>Happy Birthday!</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --saffron: #FF9933;
-            --maroon: #800000;
-            --gold: #D4AF37;
-            --cream: #FFFDF5;
-        }
-
         body {
-            background-color: var(--cream);
-            font-family: 'Hind Siliguri', sans-serif;
-            color: var(--maroon);
-            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
             overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
         }
 
-        .alpona-bg {
-            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23800000' stroke-width='0.3' stroke-opacity='0.1'/%3E%3C/svg%3E");
+        .quick-font {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 3px;
+            color: #db2777; /* Pink-600 */
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.05);
         }
 
-        .hero-text {
-            font-family: 'Playfair Display', serif;
-            letter-spacing: -1px;
-        }
-
-        #festiveCanvas {
+        /* Balloons should not interfere with clicks */
+        .balloon-wrap {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
             pointer-events: none;
+            z-index: 0;
         }
 
-        .timer-container {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(8px);
-            border: 2px solid var(--saffron);
-            box-shadow: 0 15px 35px rgba(128, 0, 0, 0.08);
-            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-        }
-
-        .om-symbol {
-            color: var(--saffron);
-            font-size: 2rem;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        @keyframes subtle-glow {
-            0%, 100% { text-shadow: 0 0 10px rgba(255, 153, 51, 0); }
-            50% { text-shadow: 0 0 20px rgba(255, 153, 51, 0.3); }
-        }
-
-        .glow-text {
-            animation: subtle-glow 3s infinite ease-in-out;
-        }
-
-        .unit-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
             opacity: 0.7;
-            font-weight: 700;
+            animation: floatUp 15s linear infinite;
         }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-120vh) rotate(20deg); }
+        }
+
+        /* Cake Construction */
+        .cake-wrapper {
+            position: relative;
+            margin: 60px auto 20px;
+            width: 200px;
+        }
+
+        .cake-layer {
+            width: 200px;
+            height: 60px;
+            background: #fdf2f8;
+            border: 4px solid #fbcfe8;
+            border-radius: 10px 10px 4px 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cake-layer-top {
+            width: 160px;
+            margin: 0 auto -10px;
+            background: #fce7f3;
+            z-index: 3;
+        }
+
+        .frosting-drip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #ec4899;
+            border-radius: 0 0 10px 10px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .drip {
+            width: 15px;
+            height: 25px;
+            background: #ec4899;
+            border-radius: 0 0 50% 50%;
+        }
+
+        /* Candle Fixes */
+        .candle {
+            width: 12px;
+            height: 45px;
+            background: #34d399;
+            background: repeating-linear-gradient(0deg, #34d399, #34d399 5px, #ffffff 5px, #ffffff 10px);
+            margin: 0 auto;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 22px;
+            background: #f59e0b;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #fbbf24;
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1) rotate(-1deg); }
+            to { transform: translateX(-50%) scale(1.1) rotate(1deg); }
+        }
+
+        .cake-base {
+            width: 240px;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            margin: -5px auto 0;
+            position: relative;
+            left: -20px;
+            z-index: 1;
+        }
+
+        .hidden { display: none; }
     </style>
 </head>
-<body class="alpona-bg min-h-screen flex flex-col items-center justify-center p-6">
+<body>
 
-    <canvas id="festiveCanvas"></canvas>
+    <div class="balloon-wrap" id="balloon-container"></div>
 
-    <main class="max-w-3xl w-full text-center z-10">
-        <!-- Religious/Traditional Symbol -->
-        <div class="om-symbol">ॐ</div>
+    <div class="relative z-10 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border-b-8 border-pink-100 max-w-md w-full text-center m-4">
+        <p class="text-pink-400 font-bold tracking-[0.2em] mb-2 uppercase text-sm">Best Wishes For You</p>
         
-        <div class="mb-12">
-            <p class="text-saffron font-bold tracking-[0.3em] text-xs md:text-sm mb-4 uppercase">Bengali Era 1433</p>
-            <h1 class="hero-text text-7xl md:text-9xl font-extrabold text-maroon glow-text mb-2">শুভ নববর্ষ</h1>
-            <div class="h-1 w-24 bg-saffron mx-auto rounded-full"></div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Happy Birthday</h1>
+        
+        <div class="mb-6 transform hover:scale-105 transition-transform duration-300">
+            <h2 id="display-name" class="text-7xl quick-font">Friend</h2>
         </div>
 
-        <!-- Timer Card -->
-        <div id="timerCard" class="timer-container rounded-3xl p-8 mb-12 opacity-0 transform translate-y-4">
-            <p class="text-maroon text-xs font-bold uppercase tracking-widest mb-6">Time Passed Since First Dawn</p>
-            <div class="flex justify-around items-center">
-                <div>
-                    <span id="days" class="text-4xl md:text-6xl font-light text-maroon">00</span>
-                    <div class="unit-label">Days</div>
-                </div>
-                <div class="text-saffron opacity-30 text-2xl">:</div>
-                <div>
-                    <span id="hours" class="text-4xl md:text-6xl font-light text-maroon">00</span>
-                    <div class="unit-label">Hours</div>
-                </div>
-                <div class="text-saffron opacity-30 text-2xl">:</div>
-                <div>
-                    <span id="minutes" class="text-4xl md:text-6xl font-light text-maroon">00</span>
-                    <div class="unit-label">Minutes</div>
-                </div>
-                <div class="text-saffron opacity-30 text-2xl">:</div>
-                <div>
-                    <span id="seconds" class="text-4xl md:text-6xl font-bold text-saffron">00</span>
-                    <div class="unit-label">Seconds</div>
+        <div class="cake-wrapper">
+            <!-- Candle -->
+            <div id="candle" class="candle" onclick="blowOut()">
+                <div id="flame" class="flame"></div>
+            </div>
+
+            <!-- Top Layer -->
+            <div class="cake-layer cake-layer-top">
+                <div class="frosting-drip">
+                    <div class="drip"></div><div class="drip"></div><div class="drip"></div>
                 </div>
             </div>
+            <!-- Bottom Layer -->
+            <div class="cake-layer">
+                 <div class="frosting-drip">
+                    <div class="drip" style="height: 15px"></div>
+                    <div class="drip" style="height: 20px"></div>
+                    <div class="drip" style="height: 15px"></div>
+                    <div class="drip" style="height: 10px"></div>
+                </div>
+            </div>
+            <div class="cake-base"></div>
         </div>
 
-        <article class="prose mx-auto">
-            <p class="text-maroon/80 text-lg leading-relaxed italic">
-                "As we welcome the first day of the new year 1433, let us pray for peace, 
-                prosperity, and the divine light to guide our paths."
-            </p>
-        </article>
-    </main>
+        <div id="status-area" class="h-16 flex items-center justify-center mb-4">
+            <p id="hint" class="text-gray-400 italic">Click the candle to blow it out!</p>
+            <p id="wish-success" class="hidden text-2xl font-bold text-green-500 quick-font animate-bounce">Wish Granted! 🎂</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <button onclick="triggerBlast()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                <span>RE-CELEBRATE!</span> 🎈
+            </button>
+        </div>
+    </div>
 
     <script>
-        // --- TIMER LOGIC ---
-        // Setting the Start Date to April 15, 2026, 00:00:00 (The first day of 1433)
-        const START_OF_1433 = new Date("April 15, 2026 00:00:00").getTime();
-        const FIVE_DAYS_IN_MS = 5 * 24 * 60 * 60 * 1000;
-        
-        const timerElement = document.getElementById('timerCard');
-
-        function updateTimer() {
-            const now = new Date().getTime();
-            const elapsed = now - START_OF_1433;
-
-            // Rule: If elapsed time is negative (it hasn't started yet) or passed 5 days, hide it.
-            if (elapsed < 0 || elapsed >= FIVE_DAYS_IN_MS) {
-                timerElement.style.display = 'none';
-                return;
-            }
-
-            // Show timer if valid
-            timerElement.classList.remove('opacity-0', 'translate-y-4');
-            timerElement.classList.add('opacity-100', 'translate-y-0');
-
-            const d = Math.floor(elapsed / (1000 * 60 * 60 * 24));
-            const h = Math.floor((elapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const m = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((elapsed % (1000 * 60)) / 1000);
-
-            document.getElementById('days').textContent = d.toString().padStart(2, '0');
-            document.getElementById('hours').textContent = h.toString().padStart(2, '0');
-            document.getElementById('minutes').textContent = m.toString().padStart(2, '0');
-            document.getElementById('seconds').textContent = s.toString().padStart(2, '0');
+        function getParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
         }
 
-        setInterval(updateTimer, 1000);
-        updateTimer();
-
-        // --- CANVAS ANIMATION ---
-        const canvas = document.getElementById('festiveCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = canvas.height + 20;
-                this.size = Math.random() * 2 + 1;
-                this.speedY = Math.random() * 1 + 0.5;
-                this.opacity = Math.random() * 0.5 + 0.1;
-                this.color = Math.random() > 0.5 ? '#FF9933' : '#D4AF37';
-            }
-            update() {
-                this.y -= this.speedY;
-                if (this.y < -10) this.reset();
-            }
-            draw() {
-                ctx.globalAlpha = this.opacity;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
+        function createBalloons() {
+            const container = document.getElementById('balloon-container');
+            const colors = ['#F472B6', '#818CF8', '#34D399', '#FBBF24', '#F87171', '#A78BFA'];
+            for (let i = 0; i < 20; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = (Math.random() * 95) + 'vw';
+                b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                b.style.animationDelay = (Math.random() * 10) + 's';
+                b.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(b);
             }
         }
 
-        for (let i = 0; i < 60; i++) particles.push(new Particle());
+        function triggerBlast() {
+            const count = 200;
+            const defaults = { origin: { y: 0.7 } };
 
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animate);
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
         }
-        animate();
+
+        function blowOut() {
+            const flame = document.getElementById('flame');
+            if (flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                document.getElementById('hint').classList.add('hidden');
+                document.getElementById('wish-success').classList.remove('hidden');
+                triggerBlast();
+            }
+        }
+
+        window.onload = () => {
+            const name = getParam('name') || 'Friend';
+            document.getElementById('display-name').innerText = name;
+            createBalloons();
+            setTimeout(triggerBlast, 500);
+        };
     </script>
 </body>
 </html>

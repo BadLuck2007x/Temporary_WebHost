@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ নববর্ষ ১৪৩৩ - Shuvo Noboborsho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --maroon: #800000;
+            --gold: #D4AF37;
+            --cream: #FFFDF5;
+        }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--maroon);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .alpona-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23800000' stroke-width='0.3' stroke-opacity='0.1'/%3E%3C/svg%3E");
+        }
+
+        .hero-text {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -1px;
+        }
+
+        #festiveCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .timer-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--saffron);
+            box-shadow: 0 15px 35px rgba(128, 0, 0, 0.08);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .om-symbol {
+            color: var(--saffron);
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes subtle-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 153, 51, 0); }
+            50% { text-shadow: 0 0 20px rgba(255, 153, 51, 0.3); }
+        }
+
+        .glow-text {
+            animation: subtle-glow 3s infinite ease-in-out;
+        }
+
+        .unit-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="alpona-bg min-h-screen flex flex-col items-center justify-center p-6">
+
+    <canvas id="festiveCanvas"></canvas>
+
+    <main class="max-w-3xl w-full text-center z-10">
+        <!-- Religious/Traditional Symbol -->
+        <div class="om-symbol">ॐ</div>
+        
+        <div class="mb-12">
+            <p class="text-saffron font-bold tracking-[0.3em] text-xs md:text-sm mb-4 uppercase">Bengali Era 1433</p>
+            <h1 class="hero-text text-7xl md:text-9xl font-extrabold text-maroon glow-text mb-2">শুভ নববর্ষ</h1>
+            <div class="h-1 w-24 bg-saffron mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Timer Card -->
+        <div id="timerCard" class="timer-container rounded-3xl p-8 mb-12 opacity-0 transform translate-y-4">
+            <p class="text-maroon text-xs font-bold uppercase tracking-widest mb-6">Time Passed Since First Dawn</p>
+            <div class="flex justify-around items-center">
+                <div>
+                    <span id="days" class="text-4xl md:text-6xl font-light text-maroon">00</span>
+                    <div class="unit-label">Days</div>
+                </div>
+                <div class="text-saffron opacity-30 text-2xl">:</div>
+                <div>
+                    <span id="hours" class="text-4xl md:text-6xl font-light text-maroon">00</span>
+                    <div class="unit-label">Hours</div>
+                </div>
+                <div class="text-saffron opacity-30 text-2xl">:</div>
+                <div>
+                    <span id="minutes" class="text-4xl md:text-6xl font-light text-maroon">00</span>
+                    <div class="unit-label">Minutes</div>
+                </div>
+                <div class="text-saffron opacity-30 text-2xl">:</div>
+                <div>
+                    <span id="seconds" class="text-4xl md:text-6xl font-bold text-saffron">00</span>
+                    <div class="unit-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <article class="prose mx-auto">
+            <p class="text-maroon/80 text-lg leading-relaxed italic">
+                "As we welcome the first day of the new year 1433, let us pray for peace, 
+                prosperity, and the divine light to guide our paths."
+            </p>
+        </article>
+    </main>
+
+    <script>
+        // --- TIMER LOGIC ---
+        // Setting the Start Date to April 15, 2026, 00:00:00 (The first day of 1433)
+        const START_OF_1433 = new Date("April 15, 2026 00:00:00").getTime();
+        const FIVE_DAYS_IN_MS = 5 * 24 * 60 * 60 * 1000;
+        
+        const timerElement = document.getElementById('timerCard');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const elapsed = now - START_OF_1433;
+
+            // Rule: If elapsed time is negative (it hasn't started yet) or passed 5 days, hide it.
+            if (elapsed < 0 || elapsed >= FIVE_DAYS_IN_MS) {
+                timerElement.style.display = 'none';
+                return;
+            }
+
+            // Show timer if valid
+            timerElement.classList.remove('opacity-0', 'translate-y-4');
+            timerElement.classList.add('opacity-100', 'translate-y-0');
+
+            const d = Math.floor(elapsed / (1000 * 60 * 60 * 24));
+            const h = Math.floor((elapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((elapsed % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = d.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = h.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = m.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = s.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- CANVAS ANIMATION ---
+        const canvas = document.getElementById('festiveCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 2 + 1;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.5 ? '#FF9933' : '#D4AF37';
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
+
